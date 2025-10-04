@@ -42,8 +42,20 @@ async function removeNote(id) {
   );
 }
 
+const editNote = async (id, newNote) => {
+  console.log("editNote:", id, newNote);
+  const notes = await getNotes();
+  const newNotes = notes.map((note) => {
+    return note.id === id ? { ...note, ...newNote } : note;
+  });
+  await fs.writeFile(notesPath, JSON.stringify(newNotes));
+  console.log("Note", chalk.green(id), "is edit to", chalk.blue(newNote));
+};
+
 module.exports = {
   addNote,
   printNotes,
   removeNote,
+  getNotes,
+  editNote,
 };

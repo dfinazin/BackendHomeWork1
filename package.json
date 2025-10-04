@@ -1,10 +1,11 @@
 {
-  "name": "note-app",
-  "version": "1.0.0",
+  "name": "note-app-server",
+  "version": "1.0.1",
   "description": "This is simple node Application",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "npm index.js",
+    "dev": "nodemon index.js"
   },
   "keywords": [
     "node",
@@ -13,8 +14,13 @@
   "author": "Dmitry Finazhin <dfinazhin@gmail.com>",
   "license": "ISC",
   "dependencies": {
-    "@types/yargs": "^17.0.33",
     "chalk": "^4.1.2",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
     "yargs": "^17.2.1"
+  },
+  "devDependencies": {
+    "@types/yargs": "^17.0.33",
+    "nodemon": "^3.1.10"
   }
 }
