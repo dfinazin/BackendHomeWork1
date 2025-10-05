@@ -47,7 +47,6 @@ app.delete("/:id", async (req, res) => {
 });
 
 app.put("/:id", async (req, res) => {
-  console.log("put:", req.params.id, req.body, typeof req.body, req.body.title);
   await editNote(req.params.id, req.body);
   res.render("index", {
     title: "Express App",

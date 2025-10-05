@@ -5,8 +5,10 @@ document.addEventListener("click", (event) => {
 
   switch (event.target.dataset.type) {
     case "remove":
-      remove(id).then(() => {
-        event.target.closest("li").remove();
+      remove(id).then((result) => {
+        if (result) {
+          event.target.closest("li").remove();
+        }
       });
       break;
     case "edit":
@@ -15,19 +17,16 @@ document.addEventListener("click", (event) => {
     case "cancel":
       toggleEditNote(event.target.closest("li").querySelector(".btn-success"));
       event.target.closest("li").querySelector("input").value = title;
-      console.log(
-        title,
-        event.target.closest("li").querySelector("input").value
-      );
       break;
     case "save":
       newTitle = event.target.closest("li").querySelector("input").value;
-      console.log(id, title, newTitle);
-      editNote(id, title, newTitle).then(() => {
-        toggleEditNote(event.target);
-        event.target.closest("li").innerHTML = event.target
-          .closest("li")
-          .innerHTML.replaceAll(event.target.dataset.title, newTitle);
+      editNote(id, title, newTitle).then((result) => {
+        if (result) {
+          toggleEditNote(event.target);
+          event.target.closest("li").innerHTML = event.target
+            .closest("li")
+            .innerHTML.replaceAll(event.target.dataset.title, newTitle);
+        }
       });
       break;
     default:
@@ -36,7 +35,16 @@ document.addEventListener("click", (event) => {
 });
 
 const remove = async (id) => {
-  await fetch(`/${id}`, { method: "DELETE" });
+  try {
+    const response = await fetch(`/${id}`, { method: "DELETE" });
+    if (!response.ok) {
+      throw new Error("Note is not removed");
+    } else {
+      return true;
+    }
+  } catch (error) {
+    console.log(error);
+  }
 };
 
 const toggleEditNote = (updateSaveButton) => {
@@ -63,13 +71,21 @@ const toggleEditNote = (updateSaveButton) => {
 
 const editNote = async (id, title, newTitle) => {
   if (newTitle && newTitle !== title) {
-    await fetch(`/${id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        title: newTitle,
-      }),
-    });
-    console.log("id", id, title, newTitle);
+    try {
+      const responce = await fetch(`/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: newTitle,
+        }),
+      });
+      if (!responce.ok) {
+        throw new Error("Note is not updated");
+      } else {
+        return true;
+      }
+    } catch (error) {
+      console.log(error);
+    }
   }
 };
