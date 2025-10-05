@@ -32,7 +32,13 @@
           <li
             class="list-group-item d-flex justify-content-between align-items-center"
           >
-            <%= notes[i].title %>
+            <input
+              type="text"
+              class="border-0 bg-transparent"
+              value="<%= notes[i].title %>"
+              disabled
+            />
+
             <div class="buttons-group">
               <button
                 id="edit-btn"
@@ -41,7 +47,7 @@
                 data-id="<%= notes[i].id %>"
                 data-title="<%= notes[i].title %>"
               >
-                Редактировать
+                Обновить
               </button>
               <button
                 class="btn btn-danger"
