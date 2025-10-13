@@ -1,60 +1,38 @@
-const fs = require("fs/promises");
-const path = require("path");
 const chalk = require("chalk");
-
-const notesPath = path.join(__dirname, "db.json");
+const Note = require("./models/note");
 
 async function addNote(title) {
-  const notes = await getNotes();
-
-  const note = {
-    title,
-    id: Date.now().toString(),
-  };
-  notes.push(note);
-  await fs.writeFile(notesPath, JSON.stringify(notes));
+  await Note.create({ title });
   console.log(chalk.bgGreen("Notes was added"));
 }
 
 async function getNotes() {
-  const notes = await fs.readFile(notesPath, { encoding: "utf-8" });
-  return Array.isArray(JSON.parse(notes)) ? JSON.parse(notes) : [];
-}
-
-async function printNotes() {
-  const notes = await getNotes();
-  console.log(chalk.bgBlue("Here is the list of notes:"));
-  notes.forEach((note) => {
-    console.log(chalk.green(note.id), chalk.blue(note.title));
-  });
+  const notes = await Note.find();
+  return notes;
 }
 
 async function removeNote(id) {
-  const notes = await getNotes();
-  const removedNote = notes.find((note) => note.id === id);
-  const newNotes = notes.filter((note) => note.id !== id);
-  await fs.writeFile(notesPath, JSON.stringify(newNotes));
+  const removedNote = await Note.findOneAndDelete({ _id: id }).exec();
   console.log(
     "Note",
-    chalk.green(removedNote.id),
+    chalk.green(id),
     chalk.blue(removedNote.title),
     "is removed"
   );
 }
 
 const editNote = async (id, newNote) => {
-  console.log("editNote:", id, newNote);
-  const notes = await getNotes();
-  const newNotes = notes.map((note) => {
-    return note.id === id ? { ...note, ...newNote } : note;
-  });
-  await fs.writeFile(notesPath, JSON.stringify(newNotes));
-  console.log("Note", chalk.green(id), "is edit to", chalk.blue(newNote));
+  await Note.updateOne({ _id: id }, newNote);
+  console.log(
+    "Note",
+    chalk.green(id),
+    "has been updated to",
+    chalk.blue(newNote.title)
+  );
 };
 
 module.exports = {
   addNote,
-  printNotes,
   removeNote,
   getNotes,
   editNote,

@@ -6,6 +6,7 @@ const {
   removeNote,
   editNote,
 } = require("./notes.controller");
+const mongoose = require("mongoose");
 const path = require("path");
 
 const PORT = 3000;
@@ -20,21 +21,32 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
 app.get("/", async (req, res) => {
-  //res.sendFile(path.join(basePath, "index.html"));
   res.render("index", {
     title: "Express App",
     notes: await getNotes(),
     alert: null,
+    error: false,
   });
 });
 
 app.post("/", async (req, res) => {
-  await addNote(req.body.title);
-  res.render("index", {
-    title: "Express App",
-    notes: await getNotes(),
-    alert: "created",
-  });
+  try {
+    await addNote(req.body.title);
+    res.render("index", {
+      title: "Express App",
+      notes: await getNotes(),
+      alert: "created",
+      error: false,
+    });
+  } catch (error) {
+    console.log(error);
+    res.render("index", {
+      title: "Express App",
+      notes: await getNotes(),
+      alert: null,
+      error: true,
+    });
+  }
 });
 
 app.delete("/:id", async (req, res) => {
@@ -43,6 +55,7 @@ app.delete("/:id", async (req, res) => {
     title: "Express App",
     notes: await getNotes(),
     alert: null,
+    error: false,
   });
 });
 
@@ -52,13 +65,18 @@ app.put("/:id", async (req, res) => {
     title: "Express App",
     notes: await getNotes(),
     alert: "edited",
+    error: false,
   });
 });
 
-app.listen(PORT, () => {
-  console.log(
-    chalk.blue("Serwer has been started on PORT:"),
-    chalk.green(PORT),
-    chalk.blue("...")
-  );
-});
+mongoose
+  .connect("mongodb://user:mongopass@localhost:27017/testdb?authSource=admin")
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(
+        chalk.blue("Serwer has been started on PORT:"),
+        chalk.green(PORT),
+        chalk.blue("...")
+      );
+    });
+  });

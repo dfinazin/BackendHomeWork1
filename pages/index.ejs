@@ -14,6 +14,8 @@
   <body>
     <% if (alert) {%>
     <div class="alert alert-success">Note has been <%= alert%></div>
+    <% } %> <% if (error) {%>
+    <div class="alert alert-danger">Something went wrong!</div>
     <% } %>
 
     <div class="container">
