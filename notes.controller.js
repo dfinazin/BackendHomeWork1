@@ -1,8 +1,8 @@
 const chalk = require("chalk");
 const Note = require("./models/note");
 
-async function addNote(title) {
-  await Note.create({ title });
+async function addNote(title, owner) {
+  await Note.create({ title, owner });
   console.log(chalk.bgGreen("Notes was added"));
 }
 
@@ -11,8 +11,11 @@ async function getNotes() {
   return notes;
 }
 
-async function removeNote(id) {
-  const removedNote = await Note.findOneAndDelete({ _id: id }).exec();
+async function removeNote(id, owner) {
+  const removedNote = await Note.findOneAndDelete({ _id: id, owner }).exec();
+  if (removedNote.matchedCount === 0) {
+    throw new Error("No note to remove");
+  }
   console.log(
     "Note",
     chalk.green(id),
@@ -21,8 +24,12 @@ async function removeNote(id) {
   );
 }
 
-const editNote = async (id, newNote) => {
-  await Note.updateOne({ _id: id }, newNote);
+const editNote = async (id, newNote, owner) => {
+  const result = await Note.updateOne({ _id: id, owner }, newNote);
+  console.log(result);
+  if (result.matchedCount === 0) {
+    throw new Error("No note to edit");
+  }
   console.log(
     "Note",
     chalk.green(id),

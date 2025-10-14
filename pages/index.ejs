@@ -41,6 +41,7 @@
               disabled
             />
 
+            <%= notes[i].owner %> <% if (notes[i].owner === userEmail) { %>
             <div class="buttons-group">
               <button
                 id="edit-btn"
@@ -59,6 +60,7 @@
                 &times;
               </button>
             </div>
+            <% } %>
           </li>
           <% } %>
         </ul>
