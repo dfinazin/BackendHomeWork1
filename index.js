@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const chalk = require("chalk");
 const {
@@ -155,8 +157,9 @@ app.put("/:id", async (req, res) => {
   }
 });
 
+const mongoURI = process.env.MONGODB_URI;
 mongoose
-  .connect("mongodb://user:mongopass@localhost:27017/testdb?authSource=admin")
+  .connect(mongoURI)
   .then(() => {
     app.listen(PORT, () => {
       console.log(
@@ -165,4 +168,5 @@ mongoose
         chalk.blue("...")
       );
     });
-  });
+  })
+  .catch((err) => console.error("MongoDB connection error:", err));

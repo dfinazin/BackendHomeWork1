@@ -4,7 +4,7 @@
   "description": "This is simple node Application",
   "main": "index.js",
   "scripts": {
-    "start": "npm index.js",
+    "start": "node index.js",
     "dev": "nodemon index.js"
   },
   "keywords": [
@@ -17,6 +17,7 @@
     "bcrypt": "^6.0.0",
     "chalk": "^4.1.2",
     "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
     "ejs": "^3.1.10",
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
